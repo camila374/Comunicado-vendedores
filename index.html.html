@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sua Nova Carteira — O Peso Dessa Oportunidade</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--o:#F59E0B;--od:#D97706;--ol:#FFFBEB;--om:#FDE68A;
+--n:#1A0A00;--nm:#2D1A0A;--nl:#F5E6D3;
+--w:#fff;--off:#FFFDF7;--bor:#E5E0D8;
+--t:#1A0A00;--tm:#5C4A3A;--tl:#8A7A6A;
+--g:#059669;--gl:#ECFDF5;--r:#DC2626;--rl:#FEF2F2;
+--rad:16px;--radl:24px;
+}
+body{font-family:'Nunito Sans',sans-serif;color:var(--t);line-height:1.7;background:var(--w)}
+h1,h2,h3,h4,h5{font-family:'Nunito',sans-serif}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,var(--o),var(--od));z-index:9999;width:0%;transition:width .1s;pointer-events:none}
+.pbar{position:fixed;top:0;left:0;right:0;z-index:500;background:linear-gradient(135deg,var(--o),var(--od));height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;gap:8px}
+.pbar span{color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.5px}
+body.pmode .pbar,body.pmode nav,body.pmode footer{display:none}
+body.pmode .hero{margin-top:0}
+.pexit{position:fixed;top:14px;right:14px;z-index:600;display:none;opacity:0;transition:opacity .3s;background:rgba(0,0,0,.6);color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:.85rem}
+body.pmode .pexit{display:block}
+body.pmode:hover .pexit{opacity:1}
+nav{position:fixed;top:34px;left:0;right:0;z-index:400;background:rgba(26,10,0,.97);backdrop-filter:blur(20px);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;border-bottom:2px solid var(--o)}
+.nlogo{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:10px}
+.nlogo span{background:var(--o);color:var(--n);padding:2px 10px;border-radius:8px;font-size:.75rem;letter-spacing:1px}
+.nlinks{display:flex;gap:4px}
+.nlinks a{color:var(--tl);text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:8px;transition:all .2s;cursor:pointer}
+.nlinks a:hover,.nlinks a.on{color:#fff;background:rgba(245,158,11,.18);box-shadow:inset 0 -2px 0 var(--o)}
+
+.hero{margin-top:96px;background:var(--n);padding:5rem 3rem;position:relative;overflow:hidden;min-height:580px;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;top:-30%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(245,158,11,.12),transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-20%;left:10%;width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,.08),transparent 70%);border-radius:50%}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);padding:6px 16px;border-radius:20px;margin-bottom:1.5rem}
+.hero-badge span{color:var(--o);font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hero h1{color:#fff;font-size:3.5rem;font-weight:900;line-height:1.12;margin-bottom:1.2rem;max-width:850px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--o),#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:rgba(255,255,255,.6);font-size:1.2rem;max-width:700px;line-height:1.8}
+.hero-sub strong{color:var(--o)}
+
+.tick{background:linear-gradient(135deg,var(--o),var(--od));overflow:hidden;padding:14px 0;position:relative}
+.ticki{display:flex;gap:3rem;white-space:nowrap;animation:tk 35s linear infinite;width:max-content}
+.ticki span{color:rgba(255,255,255,.92);font-size:.85rem;font-weight:700;letter-spacing:.3px}
+.tick::before,.tick::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2}
+.tick::before{left:0;background:linear-gradient(to right,var(--o),transparent)}
+.tick::after{right:0;background:linear-gradient(to left,var(--od),transparent)}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+section{padding:5rem 3rem}
+.salt{background:var(--off)}
+.snav{background:var(--n)}
+.sinner{max-width:1100px;margin:0 auto}
+.seyb{display:flex;align-items:center;gap:10px;margin-bottom:.8rem}
+.seyb-bar{width:35px;height:3px;background:var(--o);border-radius:2px}
+.seyb-label{font-size:.78rem;font-weight:800;color:var(--o);text-transform:uppercase;letter-spacing:1.5px}
+.stit{font-size:2.3rem;font-weight:900;color:var(--t);margin-bottom:.8rem;line-height:1.2}
+.snav .stit{color:#fff}
+.sdesc{color:var(--tm);font-size:1.05rem;max-width:750px;margin-bottom:2.5rem;line-height:1.85}
+.snav .sdesc{color:rgba(255,255,255,.6)}
+.rev{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* Weight blocks */
+.weight-block{background:var(--n);border-radius:var(--radl);padding:3.5rem;position:relative;overflow:hidden;margin-bottom:2rem}
+.weight-block::before{content:'';position:absolute;top:-50px;right:-50px;width:250px;height:250px;background:rgba(245,158,11,.06);border-radius:50%}
+.weight-num{font-family:'Nunito',sans-serif;font-size:8rem;font-weight:900;color:rgba(245,158,11,.1);line-height:1;position:absolute;top:1rem;right:2rem}
+.weight-block h3{color:var(--o);font-size:1.5rem;font-weight:900;margin-bottom:1rem;position:relative}
+.weight-block p{color:rgba(255,255,255,.7);font-size:1.05rem;line-height:1.9;position:relative;max-width:700px}
+.weight-block p strong{color:#fff}
+
+/* Alert/danger box */
+.danger-box{background:linear-gradient(135deg,#991B1B,#7F1D1D);border-radius:var(--radl);padding:3rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.danger-box::before{content:'⚠';position:absolute;top:50%;right:2rem;transform:translateY(-50%);font-size:8rem;opacity:.08}
+.danger-box h3{color:#FCA5A5;font-size:1.4rem;font-weight:900;margin-bottom:.8rem}
+.danger-box p{color:rgba(255,255,255,.75);font-size:1rem;line-height:1.85}
+.danger-box p strong{color:#FCA5A5}
+
+/* Numbers grid */
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2rem}
+.num-card{background:#fff;border-radius:var(--rad);padding:2rem;border:1px solid var(--bor);text-align:center;transition:all .25s;border-top:4px solid var(--o)}
+.num-card:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(26,10,0,.08)}
+.num-big{font-family:'Nunito',sans-serif;font-size:3.2rem;font-weight:900;background:linear-gradient(135deg,var(--o),#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.num-label{color:var(--tm);font-size:.85rem;font-weight:600;margin-top:.4rem}
+.num-sub{color:var(--tl);font-size:.78rem;margin-top:.3rem}
+
+/* Expectation cards */
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.exp-card{background:#fff;border-radius:var(--rad);padding:2.2rem;border:1px solid var(--bor);border-left:4px solid var(--o);transition:all .25s}
+.exp-card:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(26,10,0,.06)}
+.exp-card h4{font-size:1.05rem;font-weight:800;color:var(--t);margin-bottom:.5rem;display:flex;align-items:center;gap:8px}
+.exp-card p{color:var(--tm);font-size:.92rem;line-height:1.75}
+
+/* Commitment box */
+.commit-box{background:linear-gradient(135deg,var(--o),#D97706);border-radius:var(--radl);padding:3.5rem;text-align:center;position:relative;overflow:hidden}
+.commit-box::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.commit-box h2{color:#fff;font-size:2rem;font-weight:900;margin-bottom:.8rem;position:relative}
+.commit-box p{color:rgba(255,255,255,.85);font-size:1.1rem;line-height:1.8;max-width:650px;margin:0 auto;position:relative}
+
+/* Rules */
+.rule-list{display:flex;flex-direction:column;gap:1rem}
+.rule-item{background:#fff;border-radius:var(--rad);padding:1.5rem 2rem;border:1px solid var(--bor);display:flex;align-items:flex-start;gap:1.2rem;transition:all .25s}
+.rule-item:hover{transform:translateX(5px);box-shadow:0 4px 15px rgba(26,10,0,.05)}
+.rule-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.8rem;color:var(--o);line-height:1;min-width:36px}
+.rule-item h4{font-size:.95rem;font-weight:800;color:var(--t);margin-bottom:.2rem}
+.rule-item p{color:var(--tm);font-size:.88rem;line-height:1.7}
+
+/* Dark section cards */
+.dark-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.dark-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--rad);padding:2rem;border-top:3px solid var(--o)}
+.dark-card h4{color:#fff;font-size:1.05rem;font-weight:800;margin-bottom:.6rem}
+.dark-card p{color:rgba(255,255,255,.6);font-size:.92rem;line-height:1.75}
+
+.btop{position:fixed;bottom:30px;right:30px;width:48px;height:48px;background:var(--o);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:all .3s;z-index:300;box-shadow:0 4px 15px rgba(245,158,11,.3)}
+.btop.show{opacity:1;transform:translateY(0)}
+.btop:hover{background:var(--od);transform:translateY(-2px)}
+
+footer{background:var(--n);padding:2.5rem 3rem;text-align:center}
+footer p{color:rgba(255,255,255,.4);font-size:.82rem}
+footer strong{color:var(--o)}
+
+@media(max-width:980px){
+section{padding:3rem 1.2rem}
+.hero{padding:3rem 1.2rem}
+.hero h1{font-size:2.2rem}
+.num-grid{grid-template-columns:1fr}
+.exp-grid,.dark-cards{grid-template-columns:1fr}
+.nlinks{display:none}
+.weight-num{font-size:4rem}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="pbar" id="pb"><span>▶ MODO APRESENTAÇÃO</span></div>
+<button class="pexit" id="pe">✕ Sair</button>
+
+<nav>
+<div class="nlogo">NATURAL DISTRIBUIDORA <span>EQUIPE</span></div>
+<div class="nlinks">
+<a data-scroll="oportunidade">A Oportunidade</a>
+<a data-scroll="numeros">Os Números</a>
+<a data-scroll="peso">O Peso</a>
+<a data-scroll="esperamos">O Que Esperamos</a>
+<a data-scroll="regras">Regras do Jogo</a>
+<a data-scroll="supervisoras">Supervisoras</a>
+<a data-scroll="estrutura">Estrutura</a>
+<a data-scroll="compromisso">Compromisso</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="hero-inner">
+<div class="hero-badge"><span>🔥 Reunião com Equipe Comercial — Março 2026</span></div>
+<h1>Vocês estão recebendo algo que <em>pouquíssimas pessoas recebem.</em></h1>
+<p class="hero-sub">A empresa está investindo R$ 3 milhões por mês em uma estrutura comercial profissional com 4 frentes integradas. Vocês estão recebendo carteiras equilibradas dentro dessa estrutura. Isso não é um presente. É uma <strong>responsabilidade enorme</strong> — e a maior prova de confiança que a empresa pode dar.</p>
+</div>
+</div>
+
+<div class="tick"><div class="ticki">
+<span>✦ R$ 355 MIL/MÊS NA SUA MÃO</span><span>✦ ATÉ 173 CLIENTES ATIVOS POR VENDEDOR</span><span>✦ CONFIANÇA DEPOSITADA EM VOCÊS</span><span>✦ OPORTUNIDADE ÚNICA</span><span>✦ SEM ESPAÇO PARA DESCUIDO</span><span>✦ O MERCADO NÃO ESPERA</span><span>✦ PROVE QUE MERECE</span><span>✦ CADA CLIENTE CONTA</span>
+<span>✦ R$ 355 MIL/MÊS NA SUA MÃO</span><span>✦ ATÉ 173 CLIENTES ATIVOS POR VENDEDOR</span><span>✦ CONFIANÇA DEPOSITADA EM VOCÊS</span><span>✦ OPORTUNIDADE ÚNICA</span><span>✦ SEM ESPAÇO PARA DESCUIDO</span><span>✦ O MERCADO NÃO ESPERA</span><span>✦ PROVE QUE MERECE</span><span>✦ CADA CLIENTE CONTA</span>
+</div></div>
+
+<!-- A OPORTUNIDADE -->
+<section id="oportunidade" class="rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">A Oportunidade</div></div>
+<div class="stit">Entenda o tamanho do que está acontecendo</div>
+<div class="sdesc">A empresa está passando por uma reestruturação completa da área comercial. Carteiras que antes faturavam centenas de milhares de reais por mês estão sendo redistribuídas. E vocês foram escolhidos para recebê-las.</div>
+
+<div class="weight-block">
+<div class="weight-num">R$355K</div>
+<h3>Cada um de vocês vai administrar uma carteira de R$ 347 mil a R$ 379 mil por mês.</h3>
+<p>Parem e pensem no que isso significa. São <strong>mais de R$ 4 milhões por ano</strong> em faturamento passando pela mão de cada vendedor. Isso é mais do que muitas empresas faturam no Brasil inteiro. <strong>E está na mão de vocês.</strong></p>
+</div>
+
+<div class="weight-block">
+<div class="weight-num">805</div>
+<h3>805 clientes reais, ativos, que já compram da gente.</h3>
+<p>Esses não são leads frios. Não são prospects. São <strong>clientes que já confiam na Natural Distribuidora</strong>, que já fazem pedidos, que já dependem dos nossos produtos. Cada um de vocês vai cuidar de 156 a 173 desses clientes. <strong>Cada um deles é uma relação de confiança que vocês não podem deixar cair.</strong></p>
+</div>
+</div>
+</section>
+
+<!-- OS NÚMEROS -->
+<section id="numeros" class="salt rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">Os Números</div></div>
+<div class="stit">O que cada um de vocês está recebendo</div>
+<div class="sdesc">Esses números não são metas futuras. São faturamentos reais, de clientes reais, que já acontecem. Vocês estão herdando esse resultado — e o mínimo é mantê-lo.</div>
+
+<div class="num-grid">
+<div class="num-card"><div class="num-big">~160</div><div class="num-label">Clientes por vendedor</div><div class="num-sub">Carteira equilibrada e justa</div></div>
+<div class="num-card"><div class="num-big">R$355K</div><div class="num-label">Faturamento mensal/carteira</div><div class="num-sub">Mais de R$ 4M/ano cada</div></div>
+<div class="num-card"><div class="num-big">R$1.78M</div><div class="num-label">Faturamento total/mês</div><div class="num-sub">Toda a operação comercial</div></div>
+</div>
+
+<div class="danger-box">
+<h3>Vamos ser diretos sobre uma coisa.</h3>
+<p>Esse faturamento <strong>já existia antes de vocês receberem essas carteiras</strong>. Clientes que compravam R$ 5 mil por mês <strong>não podem passar a comprar R$ 3 mil</strong> porque o vendedor novo não ligou, não visitou, não deu atenção. Se o faturamento cair depois da transição, <strong>a responsabilidade é de quem recebeu a carteira, não do cliente.</strong> O cliente não pediu para mudar de vendedor. Quem pediu fomos nós. E agora é nossa obrigação provar que fizemos a escolha certa.</p>
+</div>
+</div>
+</section>
+
+<!-- O PESO -->
+<section id="peso" class="snav rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">O Peso</div></div>
+<div class="stit">Vocês entendem o que é perder um cliente?</div>
+<div class="sdesc">Não é um número numa planilha. É receita real que desaparece. É um relacionamento que demorou meses ou anos para construir sendo destruído por descuido.</div>
+
+<div class="dark-cards">
+<div class="dark-card">
+<h4>💰 Um cliente de R$ 2.000/mês que vai embora...</h4>
+<p>São R$ 24.000 por ano que a empresa perde. Para repor esse cliente, o custo de aquisição é 5 a 10x maior do que o custo de manutenção. E leva meses para recuperar. <strong style="color:var(--o)">Segurar quem já está é infinitamente mais barato do que buscar quem saiu.</strong></p>
+</div>
+<div class="dark-card">
+<h4>📉 Perder 5% da carteira em 30 dias...</h4>
+<p>Significa perder R$ 17.700/mês — R$ 212 mil por ano, por vendedor. Isso é mais do que o salário anual de muita gente. <strong style="color:var(--o)">Cada cliente que sai por negligência é dinheiro sendo jogado fora.</strong></p>
+</div>
+<div class="dark-card">
+<h4>🤝 O cliente não conhece vocês ainda.</h4>
+<p>Ele tinha um vendedor. Uma relação. Um histórico. Agora aparece alguém novo dizendo "sou seu novo contato". A primeira impressão vai definir se ele fica ou busca um concorrente. <strong style="color:var(--o)">Vocês têm UMA chance de causar a impressão certa.</strong></p>
+</div>
+<div class="dark-card">
+<h4>⏰ Os primeiros 15 dias são tudo.</h4>
+<p>Se em 15 dias o cliente não sentir que o atendimento melhorou ou no mínimo se manteve, ele começa a olhar para o lado. <strong style="color:var(--o)">Não existe "depois eu ligo". O depois é quando o cliente já foi embora.</strong></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- O QUE ESPERAMOS -->
+<section id="esperamos" class="salt rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">O Que Esperamos</div></div>
+<div class="stit">O mínimo que a empresa espera de cada um</div>
+<div class="sdesc">Não estamos pedindo milagres. Estamos pedindo profissionalismo, disciplina e respeito por cada cliente que está confiando a vocês.</div>
+
+<div class="exp-grid">
+<div class="exp-card">
+<h4>📞 Contato com 100% da carteira em 7 dias</h4>
+<p>Todo cliente precisa saber quem é o novo vendedor responsável. Se apresentar, entender a necessidade, confirmar que o atendimento vai continuar no mesmo nível ou melhor. Sem exceção.</p>
+</div>
+<div class="exp-card">
+<h4>📊 Zero queda de faturamento no primeiro mês</h4>
+<p>O faturamento que vocês estão recebendo é o piso. Abaixo disso é fracasso. Manter é o mínimo. Crescer é a expectativa. Qualquer queda nos primeiros 30 dias será analisada cliente a cliente.</p>
+</div>
+<div class="exp-card">
+<h4>🗓️ Rotina de visitas e follow-up semanal</h4>
+<p>Cada cliente precisa de uma cadência de contato. Os top 20 da sua carteira precisam de atenção prioritária. Eles representam boa parte do faturamento — perder um deles é sentir no bolso.</p>
+</div>
+<div class="exp-card">
+<h4>📈 Report semanal para o supervisor da célula</h4>
+<p>Vocês fazem parte de uma célula agora. Seu supervisor vai acompanhar de perto. Se tiver dificuldade, peça ajuda. Se estiver travado, comunique. O que não pode é ficar em silêncio enquanto cliente vai embora.</p>
+</div>
+<div class="exp-card">
+<h4>🤝 Conheça seus clientes como ninguém</h4>
+<p>Saiba o que cada um compra, quando compra, o que reclama, o que elogia. Um vendedor que não conhece seu cliente é um tirador de pedidos — e tirador de pedidos qualquer sistema automatizado substitui.</p>
+</div>
+<div class="exp-card">
+<h4>🚫 Zero reclamação por falta de atendimento</h4>
+<p>Se um cliente ligar para a empresa reclamando que "ninguém me atendeu", "troquei de vendedor e piorou", ou "fiquei sem retorno" — isso é gravíssimo. É a coisa mais fácil de evitar e a mais destrutiva quando acontece.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- REGRAS DO JOGO -->
+<section id="regras" class="rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">Regras do Jogo</div></div>
+<div class="stit">Como vai funcionar a partir de agora</div>
+<div class="sdesc">Estrutura nova, regras claras. Cada um sabe exatamente o que precisa fazer e como será cobrado.</div>
+
+<div class="rule-list">
+<div class="rule-item"><div class="rule-num">01</div><div><h4>Vocês fazem parte de uma célula com supervisor</h4><p>Não estão sozinhos. O supervisor é o líder da célula, acompanha performance, ajuda a resolver problemas e cobra resultados. Usem esse recurso.</p></div></div>
+<div class="rule-item"><div class="rule-num">02</div><div><h4>Metas serão iguais porque as carteiras são iguais</h4><p>Não tem mais desculpa de "minha carteira é menor" ou "meus clientes são piores". Todos partem do mesmo patamar. A diferença de resultado vai ser talento e esforço — puro.</p></div></div>
+<div class="rule-item"><div class="rule-num">03</div><div><h4>Performance será medida semanalmente</h4><p>Dashboard semanal por vendedor e por célula. Faturamento, número de contatos, clientes ativos, clientes inativos, ticket médio. Tudo visível, tudo transparente.</p></div></div>
+<div class="rule-item"><div class="rule-num">04</div><div><h4>Quem cresce, cresce com a empresa</h4><p>Os vendedores que provarem resultado serão os primeiros a receber clientes novos da fila de 281 clientes. Mais clientes = mais comissão = mais oportunidade.</p></div></div>
+<div class="rule-item"><div class="rule-num">05</div><div><h4>Quem negligenciar, perde carteira</h4><p>Cliente que sai por falta de atendimento é inaceitável. Se ficar evidente que um vendedor está negligenciando a carteira, os clientes serão redistribuídos para quem demonstra compromisso.</p></div></div>
+</div>
+</div>
+</section>
+
+
+
+<!-- POR QUE BRUNA E JÚLIA -->
+<section id="supervisoras" class="salt rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">Suas Supervisoras</div></div>
+<div class="stit">Por que Bruna e Júlia foram escolhidas</div>
+<div class="sdesc">Não foi por indicação, não foi por tempo de casa apenas. Foi por 6 meses de teste real, junto com Fernanda e Gustavo. E o resultado foi indiscutível.</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-bottom:2rem">
+<div style="background:#fff;border-radius:var(--radl);padding:2.5rem;border:1px solid var(--bor);border-top:5px solid var(--o)">
+<div style="display:inline-flex;align-items:center;gap:6px;background:var(--ol);color:var(--o);padding:4px 14px;border-radius:8px;font-size:.78rem;font-weight:800;margin-bottom:1rem">🥇 1º lugar no processo</div>
+<h3 style="font-size:1.5rem;font-weight:900;margin-bottom:.3rem">Bruna</h3>
+<p style="color:var(--o);font-weight:700;font-size:.88rem;margin-bottom:1rem">Supervisora de Farmers · 7 vendedores · R$ 2.84M/mês</p>
+<div style="display:flex;flex-direction:column;gap:.5rem">
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Postura de dono — não precisa pedir, ela traz soluções antes do problema aparecer</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Repassadora de conhecimento e estratégia, nunca individualista</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Mesmo com meta batida, mantém o ritmo até a meta da empresa ser atingida</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Mais experiente do setor — já fazia supervisão informalmente</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Confiável, leal e não abandona a operação</p>
+</div>
+</div>
+<div style="background:#fff;border-radius:var(--radl);padding:2.5rem;border:1px solid var(--bor);border-top:5px solid var(--o)">
+<div style="display:inline-flex;align-items:center;gap:6px;background:var(--ol);color:var(--o);padding:4px 14px;border-radius:8px;font-size:.78rem;font-weight:800;margin-bottom:1rem">🥈 2º lugar no processo</div>
+<h3 style="font-size:1.5rem;font-weight:900;margin-bottom:.3rem">Júlia</h3>
+<p style="color:var(--o);font-weight:700;font-size:.88rem;margin-bottom:1rem">Supervisora de Novos Negócios · 7 pessoas</p>
+<div style="display:flex;flex-direction:column;gap:.5rem">
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Proatividade extrema — se antecipa e traz soluções completas</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Compromisso com resultado que vai além da meta individual</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Sempre à disposição, auxiliando a equipe mesmo fora do seu escopo</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Visão estratégica completa do comercial, conduz reuniões e cria estratégias</p>
+<p style="color:var(--tm);font-size:.88rem;line-height:1.7"><strong style="color:var(--o)">✦</strong> Dedicação, lealdade e disponibilidade que vão muito além do esperado</p>
+</div>
+</div>
+</div>
+
+<div style="background:var(--n);border-radius:var(--radl);padding:2rem;text-align:center">
+<p style="color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.8;max-width:700px;margin:0 auto">Elas foram testadas durante <strong style="color:var(--o)">6 meses</strong> junto com Fernanda e Gustavo. Dedicação, postura de dono, proatividade, compromisso com resultado coletivo e disponibilidade foram os critérios. Bruna e Júlia se destacaram de forma clara. <strong style="color:#fff">São suas líderes. Confiem nelas como a empresa confia.</strong></p>
+</div>
+</div>
+</section>
+
+<!-- ORGANOGRAMA -->
+<section id="estrutura" class="rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">A Estrutura</div></div>
+<div class="stit">Vocês fazem parte de algo muito maior</div>
+<div class="sdesc">Não é só sobre a carteira de vocês. É uma operação de R$ 3.09 milhões/mês com 4 estruturas integradas, coordenação dedicada e supervisão direta.</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:2rem">
+<div style="background:#fff;border-radius:var(--radl);padding:2rem;border:1px solid var(--bor);border-top:4px solid #10B981">
+<h4 style="font-size:1.05rem;font-weight:800;margin-bottom:.3rem">🚀 Novos Negócios</h4>
+<p style="color:var(--o);font-weight:700;font-size:.85rem;margin-bottom:.8rem">Supervisora: Júlia</p>
+<p style="color:var(--tm);font-size:.85rem;line-height:1.7">SDR IA (Isabela) · BDR (Redson) · Closers (Vitória, Vinícius) · Farmer em construção (Alessandra) · Reativação (Renata)</p>
+<p style="color:var(--tm);font-size:.82rem;margin-top:.5rem"><strong style="color:#10B981">R$ 100K/mês</strong> em aquisição de clientes</p>
+</div>
+
+<div style="background:#fff;border-radius:var(--radl);padding:2rem;border:1px solid var(--bor);border-top:4px solid var(--o)">
+<h4 style="font-size:1.05rem;font-weight:800;margin-bottom:.3rem">🌾 Farmers — VOCÊS ESTÃO AQUI</h4>
+<p style="color:var(--o);font-weight:700;font-size:.85rem;margin-bottom:.8rem">Supervisora: Bruna</p>
+<p style="color:var(--tm);font-size:.85rem;line-height:1.7">Fernanda (R$ 740K) · Talita · Gustavo · Ruan · Tayna · Everton · Jandimar — todos com ~R$ 350K/mês</p>
+<p style="color:var(--tm);font-size:.82rem;margin-top:.5rem"><strong style="color:var(--o)">R$ 2.84M/mês</strong> · 1.078 clientes ativos</p>
+</div>
+
+<div style="background:#fff;border-radius:var(--radl);padding:2rem;border:1px solid var(--bor);border-top:4px solid #7C3AED">
+<h4 style="font-size:1.05rem;font-weight:800;margin-bottom:.3rem">🤝 Assistentes</h4>
+<p style="color:#7C3AED;font-weight:700;font-size:.85rem;margin-bottom:.8rem">Respondem à Coordenação</p>
+<p style="color:var(--tm);font-size:.85rem;line-height:1.7">Bianca (Assist. Representantes · R$ 150K/mês) · Diulie (Assist. Comercial)</p>
+</div>
+
+<div style="background:#fff;border-radius:var(--radl);padding:2rem;border:1px solid var(--bor);border-top:4px solid #F59E0B">
+<h4 style="font-size:1.05rem;font-weight:800;margin-bottom:.3rem">💎 Pós-Venda</h4>
+<p style="color:#F59E0B;font-weight:700;font-size:.85rem;margin-bottom:.8rem">Retenção e Satisfação</p>
+<p style="color:var(--tm);font-size:.85rem;line-height:1.7">CS (futura contratação) · SAC (Simone)</p>
+</div>
+</div>
+
+<div style="background:linear-gradient(135deg,var(--o),#D97706);border-radius:var(--radl);padding:2rem;text-align:center">
+<p style="color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:.3rem">Coordenação Geral</p>
+<h3 style="color:#fff;font-size:1.5rem;font-weight:900;margin-bottom:.3rem">Marília</h3>
+<p style="color:rgba(255,255,255,.7);font-size:.88rem">Comanda todo o escopo comercial. R$ 3.09M/mês · 21 pessoas · 4 estruturas.</p>
+</div>
+</div>
+</section>
+
+<!-- COMPROMISSO -->
+<section id="compromisso" class="salt rev">
+<div class="sinner">
+<div class="seyb"><div class="seyb-bar"></div><div class="seyb-label">O Compromisso</div></div>
+<div class="stit">Uma palavra final, de verdade</div>
+<div class="sdesc"></div>
+
+<div class="weight-block" style="margin-bottom:2rem">
+<div class="weight-num">VOCÊS</div>
+<h3>A empresa está apostando em vocês.</h3>
+<p>Podia ter feito diferente. Podia ter contratado gente de fora. Podia ter terceirizado. Mas decidiu <strong>confiar em quem já está aqui</strong>. Isso não é pouco. Isso é a empresa dizendo: "acredito que vocês são capazes de cuidar do que há de mais valioso — nossos clientes."</p>
+</div>
+
+<div class="commit-box">
+<h2>R$ 2.84 milhões por mês está na mão dos 7 farmers.</h2>
+<p>Isso é o faturamento de empresas inteiras. Dentro de uma operação de R$ 3.09M/mês com 21 pessoas e 4 estruturas. Vocês são a espinha dorsal — os 1.078 clientes que confiam na gente passam pela mão de vocês. Tratem cada um como se fosse o único. Porque para o cliente, vocês são a empresa.</p>
+</div>
+
+<div style="text-align:center;margin-top:3rem">
+<p style="color:var(--tm);font-size:1.1rem;font-weight:700;line-height:1.8;max-width:600px;margin:0 auto">Não desperdicem essa oportunidade.<br>Ela não se repete.<br><span style="color:var(--o);font-size:1.3rem;font-weight:900">Provem que merecem.</span></p>
+</div>
+</div>
+</section>
+
+<footer>
+<p><strong>Natural Distribuidora</strong> — Reunião Equipe Comercial · Março 2026</p>
+<p style="margin-top:.5rem;font-size:.75rem;color:rgba(255,255,255,.3)">Documento interno · Redistribuição de Carteiras</p>
+</footer>
+
+<button class="btop" title="Voltar ao topo">↑</button>
+
+<script>
+document.addEventListener("click",function(e){var t=e.target.closest("[data-scroll]");if(!t)return;e.preventDefault();var el=document.getElementById(t.getAttribute("data-scroll"));if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-100,behavior:"smooth"})});
+document.querySelector(".btop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add("vis")})},{threshold:.06,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll(".rev").forEach(function(el){obs.observe(el)});
+window.addEventListener("scroll",function(){document.querySelector(".btop").classList.toggle("show",window.scrollY>400);var h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById("prog").style.width=(window.scrollY/h*100)+"%"});
+var secs=document.querySelectorAll("section[id]");var nls=document.querySelectorAll(".nlinks a");
+window.addEventListener("scroll",function(){var c="";secs.forEach(function(s){if(window.scrollY>=s.offsetTop-140)c=s.getAttribute("id")});nls.forEach(function(l){l.classList.toggle("on",l.getAttribute("data-scroll")===c)})});
+document.getElementById("pb").addEventListener("click",function(){document.body.classList.add("pmode");window.scrollTo({top:0});if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()});
+document.getElementById("pe").addEventListener("click",function(){document.body.classList.remove("pmode");if(document.exitFullscreen)document.exitFullscreen()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("pmode")});
+</script>
+</body>
+</html>
